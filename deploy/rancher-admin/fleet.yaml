@@ -1,0 +1,10 @@
+defaultNamespace: pukauth
+
+helm:
+  takeOwnership: true
+
+targets:
+  - name: admin-cluster
+    clusterSelector:
+      matchLabels:
+        management.cattle.io/cluster-display-name: admin

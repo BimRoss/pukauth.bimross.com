@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pukauth
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app: pukauth
+    env: prod
+    # PSA baseline warn + audit. Enforce withheld because the namespace
+    # uses hostPath for the sqlite volume. TODO: refactor to PVC and
+    # upgrade to enforce.
+    pod-security.kubernetes.io/warn: baseline
+    pod-security.kubernetes.io/audit: baseline
+  annotations:
+    meta.helm.sh/release-name: admin-admin-apps-pukauth
+    meta.helm.sh/release-namespace: pukauth
